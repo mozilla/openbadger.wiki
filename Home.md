@@ -6,7 +6,7 @@ OpenBadger is a lightweight [OBI compliant badge](http://openbadges.org) issuing
 ## Goal
 Recreate the badge issuing process used on [openbadges.org](http://openbadges.org) as a hosted platform for community use, as well as a installable server framework for self hosted badge issuing.  
 
-!(Badge EVERYWHERE)[http://assets0.ordienetworks.com/misc/anchorman-flute.gif]
+![BADGES EVERYWHERE](http://assets0.ordienetworks.com/misc/anchorman-flute.gif)
 
 *BADGES EVERYWHERE*
 
