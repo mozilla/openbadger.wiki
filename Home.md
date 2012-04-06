@@ -3,6 +3,8 @@
 ## What is it?
 OpenBadger is a lightweight [OBI compliant badge](http://openbadges.org) issuing platform.  It will make creating and issuing badges easy for non-technical users.
 
+We've done some [Speculation] of what the Badger will do.
+
 ## Goal
 Recreate the badge issuing process used on [openbadges.org](http://openbadges.org) as a hosted platform for community use, as well as a installable server framework for self hosted badge issuing.  
 
