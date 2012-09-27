@@ -3,13 +3,13 @@
 #  Summary
 
 * GET `/v1/badge`
-* GET `/v1/badge/<name>`
-* PUT `/v1/badge/<name>`
-* DELETE `/v1/badge/<name>`
+* GET `/v1/badge/<shortname>`
+* PUT `/v1/badge/<shortname>`
+* DELETE `/v1/badge/<shortname>`
 * GET `/v1/behavior`
-* GET `/v1/behavior/<name>`
-* PUT `/v1/behavior/<name>`
-* DELETE `/v1/behavior/<name>`
+* GET `/v1/behavior/<shortname>`
+* PUT `/v1/behavior/<shortname>`
+* DELETE `/v1/behavior/<shortname>`
 * GET `/v1/user/<email>`
 * PUT `/v1/user/<email>`
 * DELETE `/v1/user/<email>`
@@ -18,9 +18,14 @@
 
 ## GET `/v1/badge`
 
-Get a list of all existing badge classes.
+Get a list of the shortnames of all existing badge classes.
 
-## GET `/v1/badge/<name>`
+### Example
+```json
+["FIRST_LOGIN", "HYPERLINKER", "HTML_DOCUMENTER", "PUBLISHER"]
+```
+
+## GET `/v1/badge/<shortname>`
 
 Get information on the given badge class.
 
@@ -35,7 +40,16 @@ Get information on the given badge class.
 }
 ```
 
-## GET `/v1/behavior/<name>`
+## GET `/v1/behavior`
+
+Get a list of the shortnames of all existing behavior types.
+
+### Example
+```json
+["LOGGED_IN", "HYPERLINK", "HTML_COMMENT", "PUBLISHED"]
+```
+
+## GET `/v1/behavior/<shortname>`
 
 Get information on the given behavior type.
 
