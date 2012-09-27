@@ -35,6 +35,7 @@ Get information on the given badge class.
   "name": "First Login",
   "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
   "criteria": "Can log into a site that uses Persona for authentication.",
+  "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
   "behavior": "LOGGED_IN",
   "score": "1"
 }
