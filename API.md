@@ -4,7 +4,7 @@
 
 ## Endpoints used by Webmaker Applications
 
-* GET `/v1/badge`
+* GET `/v1/badges`
 * GET `/v1/badge/<shortname>`
 * GET `/v1/user/<email>`
 * POST `/v1/user/<email>/mark-all-badges-as-read`
@@ -14,7 +14,7 @@
 
 * PUT `/v1/badge/<shortname>`
 * DELETE `/v1/badge/<shortname>`
-* GET `/v1/behavior`
+* GET `/v1/behaviors`
 * GET `/v1/behavior/<shortname>`
 * PUT `/v1/behavior/<shortname>`
 * DELETE `/v1/behavior/<shortname>`
@@ -23,7 +23,7 @@
 
 # Endpoints
 
-## GET `/v1/badge`
+## GET `/v1/badges`
 
 Get a list of the shortnames of all existing badge classes.
 
@@ -54,7 +54,7 @@ This is needed by Webmaker Applications to show information about earned and ava
 }
 ```
 
-## GET `/v1/behavior`
+## GET `/v1/behaviors`
 
 Get a list of the shortnames of all existing behavior types.
 
