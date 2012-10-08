@@ -25,14 +25,22 @@
 
 ## GET `/v1/badges`
 
-Get a list of the shortnames of all existing badge classes.
+Get information about all existing badge classes.
 
 This is needed by Webmaker Applications to show information about available badges to users.
 
 ### Example
 ```json
 {
-  "badges": ["FIRST_LOGIN", "HYPERLINKER", "HTML_DOCUMENTER", "PUBLISHER"]
+  "FIRST_LOGIN": {
+    "name": "First Login",
+    "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
+    "criteria": "Can log into a site that uses Persona for authentication.",
+    "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
+    "behavior": "LOGGED_IN",
+    "score": "1"
+  },
+  ...
 }
 ```
 
@@ -56,14 +64,17 @@ This is needed by Webmaker Applications to show information about earned and ava
 
 ## GET `/v1/behaviors`
 
-Get a list of the shortnames of all existing behavior types.
+Get information about all existing behavior types.
 
 This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
 
 ### Example
 ```json
 {
-  "behaviors": ["LOGGED_IN", "HYPERLINK", "HTML_COMMENT", "PUBLISHED"]
+  "LOGGED_IN": {
+    "description": "Number of times the user has logged in."
+  },
+  ...
 }
 ```
 
