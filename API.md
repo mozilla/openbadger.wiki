@@ -2,6 +2,7 @@
 
 #  Summary
 
+* GET `/v1/behaviors/credited`
 * GET `/v1/badges/unread`
 * GET `/v1/badges/earned`
 * POST `/v1/credit`
