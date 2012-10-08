@@ -2,6 +2,9 @@
 
 #  Summary
 
+* GET `/v1/badges/unread`
+* GET `/v1/badges/earned`
+* POST `/v1/credit`
 * GET `/v1/badge`
 * GET `/v1/badge/<shortname>`
 * PUT `/v1/badge/<shortname>`
@@ -15,6 +18,74 @@
 * DELETE `/v1/user/<email>`
 
 # Endpoints
+
+## GET `/v1/badges/unread`
+
+### Parameters
+
+* `user` - email address of the user
+
+### Example
+
+```json
+{
+  "status": 'ok',
+  "length": 3
+}
+```
+
+## GET `/v1/badges/earned`
+
+Get a list of earned badges for a user.
+
+### Parameters
+
+* `user` - email address of the user
+
+### Example
+
+```json
+{
+  "status": "ok",
+  "length": 11,
+  "badges": [
+    {
+      "assertionUrl": <url>,
+      "assertion": <object>
+    },
+    ...
+  ]
+}
+```
+
+## POST `/v1/credit`
+
+Credit a user with a behavior.
+
+### Parameters
+
+* `user` - email address of the user
+* `behavior` - shortname of the behavior to credit
+
+### Examples
+
+If no badges are awarded, this endpoint returns `200 OK`:
+
+```json
+{ "status": "ok" }
+```
+
+Or, if badges are awarded, this endpoint returns `201 Created`:
+
+```json
+{ 
+  "status": "awarded",
+  "badge": {
+    "assertionUrl": <url>,
+    "assertion": <object>
+  }
+}
+```
 
 ## GET `/v1/badge`
 
