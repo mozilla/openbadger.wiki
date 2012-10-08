@@ -19,6 +19,23 @@
 
 # Endpoints
 
+## GET `/v1/behaviors/credited`
+
+Returns information about the scores for the behaviors that the user has been credited with.
+
+### Parameters
+
+* `user` - email address of the user
+
+### Example
+
+```json
+{
+    'LOGGED_IN': 1,
+    'HYPERLINK': 2
+}
+```
+
 ## GET `/v1/badges/unread`
 
 ### Parameters
