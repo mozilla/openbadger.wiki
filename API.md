@@ -2,26 +2,32 @@
 
 #  Summary
 
-* POST `/v1/credit`
+## Endpoints used by Webmaker Applications
+
 * GET `/v1/badge`
 * GET `/v1/badge/<shortname>`
+* GET `/v1/user/<email>`
+* POST `/v1/user/<email>/mark-all-badges-as-read`
+* POST `/v1/user/<email>/behavior/<shortname>/credit`
+
+## Endpoints used by administrative interfaces
+
 * PUT `/v1/badge/<shortname>`
 * DELETE `/v1/badge/<shortname>`
 * GET `/v1/behavior`
 * GET `/v1/behavior/<shortname>`
 * PUT `/v1/behavior/<shortname>`
 * DELETE `/v1/behavior/<shortname>`
-* GET `/v1/user/<email>`
 * PUT `/v1/user/<email>`
 * DELETE `/v1/user/<email>`
-* POST `/v1/user/<email>/mark-all-badges-as-read`
-* POST `/v1/user/<email>/behavior/<shortname>/credit`
-  
+
 # Endpoints
 
 ## GET `/v1/badge`
 
 Get a list of the shortnames of all existing badge classes.
+
+This is needed by Webmaker Applications to show information about available badges to users.
 
 ### Example
 ```json
@@ -33,6 +39,8 @@ Get a list of the shortnames of all existing badge classes.
 ## GET `/v1/badge/<shortname>`
 
 Get information on the given badge class.
+
+This is needed by Webmaker Applications to show information about earned and available badges to users.
 
 ### Example
 ```json
@@ -50,6 +58,8 @@ Get information on the given badge class.
 
 Get a list of the shortnames of all existing behavior types.
 
+This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
+
 ### Example
 ```json
 {
@@ -61,6 +71,8 @@ Get a list of the shortnames of all existing behavior types.
 
 Get information on the given behavior type.
 
+This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
+
 ### Example
 ```json
 {
@@ -71,6 +83,8 @@ Get information on the given behavior type.
 ## GET `/v1/user/<email>`
 
 Get information on a user's behavior and badge information.
+
+This is needed by Webmaker Applications to display information about earned badges to users.
 
 ### Example
 ```json
@@ -92,9 +106,13 @@ Get information on a user's behavior and badge information.
 
 Mark all badges as read.
 
+This is needed by Webmaker Applications.
+
 ## POST `/v1/user/<email>/behavior/<shortname>/credit`
 
 Credit a user with a behavior.
+
+This is needed by Webmaker Applications.
 
 ### Examples
 
