@@ -23,7 +23,7 @@ Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar
   "iss": "https://thimble.webmaker.org/",
   "aud": "https://clopenbadger.webmaker.org/",
   "prn": "foo@bar.org",
-  "clopenbadger:creditBehaviors": ['HYPERLINK', 'HTML_COMMENT'],
+  "clopenbadger:creditBehaviors": ["HYPERLINK", "HTML_COMMENT"],
   "exp": 1300819380
 }
 ```
