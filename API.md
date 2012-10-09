@@ -1,11 +1,33 @@
 # API
 
-#  Summary
+# Introduction
 
 The primary consumers of the Clopenbadger API are **Webmaker Applications** (e.g. [Thimble], [Popcorn Maker]) and **administrative interfaces**.
 
+# Security Model
+
+The API can be used anonymously, on behalf of the users of Webmaker Applications, or on behalf of administrators. When used on behalf of users or administrators, an API request must receive an `auth` parameter containing a [JSON Web Token][JWT], signed by a shared secret that the API host and the client have established beforehand.
+
+Requests made on behalf of users must have the `clopenbadger.user` claim set to a string representing the relevant user's email address in the JWT.
+
+Additionally, the claim `clopenbadger.behaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button), to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
+
+Requests made on behalf of administrators must have the `clopenbadger.admin` claim set to `true`. Furthermore, any request with this claim is automatically authorized, regardless of the aforementioned rules.
+
+Any request that is rejected due to insufficient authorization returns a `403 Forbidden` status code with a JSON response like the following:
+
+```json
+{
+  "status": "forbidden",
+  "reason": "the user foo@bar.org cannot credit a behavior to baz@bar.org."
+}
+```
+
   [Thimble]: https://github.com/mozilla/webpagemaker
   [Popcorn Maker]: https://github.com/mozilla/butter
+  [JWT]: http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-03
+
+# Summary
 
 The following endpoints are used by Webmaker Applications:
 
@@ -32,7 +54,7 @@ The following endpoints are used by administrative interfaces:
 
 Get information about all existing badge classes.
 
-This is needed by Webmaker Applications to show information about available badges to users.
+This is needed by Webmaker Applications to show information about available badges to users. It requires no authorization.
 
 ### Example
 
@@ -60,7 +82,7 @@ This endpoint returns `200 OK`:
 
 Get information about all existing behavior types.
 
-This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
+This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future. It requires no authorization.
 
 ### Example
 
@@ -82,7 +104,7 @@ This endpoint returns `200 OK`:
 
 Get information on a user's behavior and badge information.
 
-This is needed by Webmaker Applications to display information about earned badges to users.
+This is needed by Webmaker Applications to display information about earned badges to users. Requires user authorization; users other than `<email>` cannot access this endpoint.
 
 ### Example
 
@@ -108,7 +130,7 @@ This endpoint returns `200 OK`:
 
 Mark all badges as read.
 
-This is needed by Webmaker Applications.
+This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint.
 
 ### Examples
 
@@ -122,7 +144,7 @@ This endpoint returns `200 OK`:
 
 Credit a user with a behavior.
 
-This is needed by Webmaker Applications.
+This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint. Additionally, the claim `clopenbadger.creditBehaviors` must contain `<shortname>`.
 
 ### Examples
 
