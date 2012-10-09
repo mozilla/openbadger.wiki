@@ -10,7 +10,7 @@ The API can be used anonymously, on behalf of the users of Webmaker Applications
 
 Requests made on behalf of users must have the `clopenbadger.user` claim set to a string representing the relevant user's email address in the JWT.
 
-Additionally, the claim `clopenbadger.behaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button), to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
+Additionally, the claim `clopenbadger.behaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button) to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
 
 Requests made on behalf of administrators must have the `clopenbadger.admin` claim set to `true`. Furthermore, any request with this claim is automatically authorized, regardless of the aforementioned rules.
 
