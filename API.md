@@ -2,14 +2,19 @@
 
 #  Summary
 
-## Endpoints used by Webmaker Applications
+The primary consumers of the Clopenbadger API are **Webmaker Applications** (e.g. [Thimble], [Popcorn Maker]) and **administrative interfaces**.
+
+  [Thimble]: https://github.com/mozilla/webpagemaker
+  [Popcorn Maker]: https://github.com/mozilla/butter
+
+The following endpoints are used by Webmaker Applications:
 
 * GET `/v1/badges`
 * GET `/v1/user/<email>`
 * POST `/v1/user/<email>/mark-all-badges-as-read`
 * POST `/v1/user/<email>/behavior/<shortname>/credit`
 
-## Endpoints used by administrative interfaces
+The following endpoints are used by administrative interfaces:
 
 * GET `/v1/badge/<shortname>`
 * PUT `/v1/badge/<shortname>`
