@@ -8,11 +8,30 @@ The primary consumers of the Clopenbadger API are **Webmaker Applications** (e.g
 
 The API can be used anonymously, on behalf of the users of Webmaker Applications, or on behalf of administrators. When used on behalf of users or administrators, an API request must receive an `auth` parameter containing a [JSON Web Token][JWT], signed by a shared secret that the API host and the client have established beforehand.
 
-Requests made on behalf of users must have the `clopenbadger.user` claim set to a string representing the relevant user's email address in the JWT.
+Requests made on behalf of users must have the `prn` claim set to a string representing the relevant user's email address in the JWT.
 
-Additionally, the claim `clopenbadger.behaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button) to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
+Additionally, the claim `clopenbadger:creditBehaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button) to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
 
-Requests made on behalf of administrators must have the `clopenbadger.admin` claim set to `true`. Furthermore, any request with this claim is automatically authorized, regardless of the aforementioned rules.
+Requests made on behalf of administrators must have the `clopenbadger:admin` claim set to `true`. Furthermore, any request with this claim is automatically authorized, regardless of the aforementioned rules.
+
+## Example
+
+Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar.org with `HYPERLINK` and `HTML_COMMENT` behaviors.
+
+```json
+{
+  "iss": "https://thimble.webmaker.org/",
+  "aud": "https://clopenbadger.webmaker.org/",
+  "prn": "foo@bar.org",
+  "clopenbadger:creditBehaviors": ['HYPERLINK', 'HTML_COMMENT'],
+  "exp": 1300819380
+}
+```
+
+Note that the above object only represents a JWT Claims Set, and not a
+full JWT; see [Example JWT][] in the JWT specification for a full example.
+
+## Rejection
 
 Any request that is rejected due to insufficient authorization returns a `403 Forbidden` status code with a JSON response like the following:
 
@@ -22,10 +41,10 @@ Any request that is rejected due to insufficient authorization returns a `403 Fo
   "reason": "the user foo@bar.org cannot credit a behavior to baz@bar.org."
 }
 ```
+  
+# Data Types
 
-  [Thimble]: https://github.com/mozilla/webpagemaker
-  [Popcorn Maker]: https://github.com/mozilla/butter
-  [JWT]: http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-03
+Unless otherwise noted, all timestamps are JSON numeric values representing the number of seconds from 1970-01-01T0:0:0Z UTC until the specified UTC date/time. See [RFC 3339][] for details regarding date/times in general and UTC in particular.
 
 # Summary
 
@@ -119,7 +138,7 @@ This endpoint returns `200 OK`:
   "badges": {
     "FIRST_LOGIN": {
       "issuedOn": 1344816000,
-      "assertionUrl": "https://clopenbadger.org/afjeo23",
+      "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
       "isRead": false
     }
   }
@@ -144,7 +163,7 @@ This endpoint returns `200 OK`:
 
 Credit a user with a behavior.
 
-This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint. Additionally, the claim `clopenbadger.creditBehaviors` must contain `<shortname>`.
+This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint. Additionally, the claim `clopenbadger:creditBehaviors` must contain `<shortname>`.
 
 ### Examples
 
@@ -161,9 +180,15 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
   "status": "awarded",
   "badges": {
     "FIRST_LOGIN": {
-      "assertionUrl": "https://clopenbadger.org/afjeo23"
+      "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23"
     },
     ...
   }
 }
 ```
+
+  [Thimble]: https://github.com/mozilla/webpagemaker
+  [Popcorn Maker]: https://github.com/mozilla/butter
+  [JWT]: http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-03
+  [RFC 3339]: http://tools.ietf.org/html/rfc3339
+  [Example JWT]: http://tools.ietf.org/id/draft-ietf-oauth-json-web-token-03.html#rfc.section.3.1
