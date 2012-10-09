@@ -32,16 +32,19 @@ This is needed by Webmaker Applications to show information about available badg
 ### Example
 ```json
 {
-  "FIRST_LOGIN": {
-    "name": "First Login",
-    "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
-    "criteria": "Can log into a site that uses Persona for authentication.",
-    "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
-    "behavior": "LOGGED_IN",
-    "score": "1",
-    "prerequisites": ["SOME_OTHER_BADGE"]
-  },
-  ...
+  "status": "ok",
+  "badges": {
+    "FIRST_LOGIN": {
+      "name": "First Login",
+      "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
+      "criteria": "Can log into a site that uses Persona for authentication.",
+      "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
+      "behavior": "LOGGED_IN",
+      "score": "1",
+      "prerequisites": ["SOME_OTHER_BADGE"]
+    },
+    ...
+  }
 }
 ```
 
@@ -54,23 +57,13 @@ This is needed by administrative interfaces, though it might be needed by Webmak
 ### Example
 ```json
 {
-  "LOGGED_IN": {
-    "description": "Number of times the user has logged in."
-  },
-  ...
-}
-```
-
-## GET `/v1/behavior/<shortname>`
-
-Get information on the given behavior type.
-
-This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
-
-### Example
-```json
-{
-  "description": "Number of times the user has logged in.",
+  "status": "ok",
+  "behaviors": {
+    "LOGGED_IN": {
+      "description": "Number of times the user has logged in."
+    },
+    ...
+  }
 }
 ```
 
@@ -83,6 +76,7 @@ This is needed by Webmaker Applications to display information about earned badg
 ### Example
 ```json
 {
+  "status": "ok",
   "behaviors": {
     "LOGGED_IN": 5
   },
@@ -101,6 +95,12 @@ This is needed by Webmaker Applications to display information about earned badg
 Mark all badges as read.
 
 This is needed by Webmaker Applications.
+
+### Examples
+
+```json
+{"status": "ok"}
+```
 
 ## POST `/v1/user/<email>/behavior/<shortname>/credit`
 
