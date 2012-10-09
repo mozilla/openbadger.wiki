@@ -30,6 +30,9 @@ Get information about all existing badge classes.
 This is needed by Webmaker Applications to show information about available badges to users.
 
 ### Example
+
+This endpoint returns `200 OK`:
+
 ```json
 {
   "status": "ok",
@@ -55,6 +58,9 @@ Get information about all existing behavior types.
 This is needed by administrative interfaces, though it might be needed by Webmaker Applications in the future.
 
 ### Example
+
+This endpoint returns `200 OK`:
+
 ```json
 {
   "status": "ok",
@@ -74,6 +80,9 @@ Get information on a user's behavior and badge information.
 This is needed by Webmaker Applications to display information about earned badges to users.
 
 ### Example
+
+This endpoint returns `200 OK`:
+
 ```json
 {
   "status": "ok",
@@ -98,6 +107,8 @@ This is needed by Webmaker Applications.
 
 ### Examples
 
+This endpoint returns `200 OK`:
+
 ```json
 {"status": "ok"}
 ```
@@ -121,9 +132,11 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
 ```json
 { 
   "status": "awarded",
-  "badge": {
-    "assertionUrl": "https://clopenbadger.org/afjeo23",
-    "shortname": "FIRST_LOGIN"
+  "badges": {
+    "FIRST_LOGIN": {
+      "assertionUrl": "https://clopenbadger.org/afjeo23"
+    },
+    ...
   }
 }
 ```
