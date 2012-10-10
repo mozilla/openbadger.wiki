@@ -109,6 +109,12 @@ This endpoint returns `200 OK`:
 }
 ```
 
+`description` and `criteria` can contain HTML.
+
+`behavior` is the shortname of the behavior that must be credited `score` times in order for the badge to be awarded. It can be null, if the badge is solely awarded based on prerequisites.
+
+`prerequisites` is a list of badge shortnames that are required to earn the badge.
+
 ## GET `/v1/behaviors`
 
 Get information about all existing behavior types.
