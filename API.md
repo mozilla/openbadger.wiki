@@ -145,6 +145,7 @@ This is needed by Webmaker Applications to display information about earned badg
 
 ### Parameters
 
+* **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
 ### Example
@@ -175,6 +176,7 @@ This is needed by Webmaker Applications. Requires user authorization; users othe
 
 ### Parameters
 
+* **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
 ### Examples
@@ -193,6 +195,7 @@ This is needed by Webmaker Applications. Requires user authorization; users othe
 
 ### Parameters
 
+* **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
 ### Examples
