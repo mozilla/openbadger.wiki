@@ -4,15 +4,21 @@
 
 The primary consumers of the Clopenbadger API are **Webmaker Applications** (e.g. [Thimble], [Popcorn Maker]) and **administrative interfaces**.
 
+Clopenbadger is based the idea of crediting users for behaviors and offering them badges based on those behaviors. It is inspired by the [Badgeville][] API.
+
 # Security Model
 
 The API can be used anonymously, on behalf of the users of Webmaker Applications, or on behalf of administrators. When used on behalf of users or administrators, an API request must receive an `auth` parameter containing a [JSON Web Token][JWT], signed by a shared secret that the API host and the client have established beforehand.
 
 Requests made on behalf of users must have the `prn` claim set to a string representing the relevant user's email address in the JWT.
 
-Additionally, the claim `clopenbadger:creditBehaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button) to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse.
+Additionally, the claim `clopenbadger:creditBehaviors` is an array consisting of behavior shortnames that the token is authorized to credit. This allows, for instance, servers to provide browsers with tokens that only allow for certain behaviors (e.g., clicking on a button) to be credited, while reserving the crediting of other behaviors (e.g., making a purchase) for itself, thus preventing certain kinds of abuse. **For an initial minimum viable product, however, we don't need to implement this claim.**
 
 Requests made on behalf of administrators must have the `clopenbadger:admin` claim set to `true`. Furthermore, any request with this claim is automatically authorized, regardless of the aforementioned rules.
+
+## Rate Limiting
+
+Like Badgeville, we'll eventually implement a per-behavior rate-limiting mechanism to prevent abuse of the system. **For an initial minimum viable product, however, we don't need it.**
 
 ## Example
 
@@ -44,7 +50,13 @@ Any request that is rejected due to insufficient authorization returns a `403 Fo
   
 # Data Types
 
+## Timestamps
+
 Unless otherwise noted, all timestamps are JSON numeric values representing the number of seconds from 1970-01-01T0:0:0Z UTC until the specified UTC date/time. See [RFC 3339][] for details regarding date/times in general and UTC in particular.
+
+## Shortnames
+
+Each badge and behavior type has a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of the capital letters A-Z, digits 0-9, and underscores. They must also begin with a capital letter (not an underscore or digit).
 
 # Summary
 
@@ -187,6 +199,7 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
 }
 ```
 
+  [Badgeville]: http://www.badgeville.com/
   [Thimble]: https://github.com/mozilla/webpagemaker
   [Popcorn Maker]: https://github.com/mozilla/butter
   [JWT]: http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-03
