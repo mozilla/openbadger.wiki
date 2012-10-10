@@ -213,7 +213,9 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
   "status": "awarded",
   "badges": {
     "FIRST_LOGIN": {
-      "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23"
+      "issuedOn": 1344816000,
+      "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
+      "isRead": false
     },
     ...
   }
