@@ -63,9 +63,9 @@ Each badge and behavior type has a unique, administrator-defined *shortname* tha
 The following endpoints are used by Webmaker Applications:
 
 * GET `/v1/badges`
-* GET `/v1/user/<email>`
-* POST `/v1/user/<email>/mark-all-badges-as-read`
-* POST `/v1/user/<email>/behavior/<shortname>/credit`
+* GET `/v1/user`
+* POST `/v1/user/mark-all-badges-as-read`
+* POST `/v1/user/behavior/<shortname>/credit`
 
 The following endpoints are used by administrative interfaces (note that many of these are undocumented and subject to change):
 
@@ -76,8 +76,8 @@ The following endpoints are used by administrative interfaces (note that many of
 * GET `/v1/behavior/<shortname>` **undocumented**
 * PUT `/v1/behavior/<shortname>` **undocumented**
 * DELETE `/v1/behavior/<shortname>` **undocumented**
-* PUT `/v1/user/<email>` **undocumented**
-* DELETE `/v1/user/<email>` **undocumented**
+* PUT `/v1/user` **undocumented**
+* DELETE `/v1/user` **undocumented**
 
 # Endpoints
 
@@ -137,11 +137,15 @@ This endpoint returns `200 OK`:
 }
 ```
 
-## GET `/v1/user/<email>`
+## GET `/v1/user`
 
 Get information on a user's behavior and badge information.
 
-This is needed by Webmaker Applications to display information about earned badges to users. Requires user authorization; users other than `<email>` cannot access this endpoint.
+This is needed by Webmaker Applications to display information about earned badges to users. Requires user authorization; users other than `email` cannot access this endpoint.
+
+### Parameters
+
+* **email**: The email of the relevant user.
 
 ### Example
 
@@ -163,11 +167,15 @@ This endpoint returns `200 OK`:
 }
 ```
 
-## POST `/v1/user/<email>/mark-all-badges-as-read`
+## POST `/v1/user/mark-all-badges-as-read`
 
 Mark all badges as read.
 
-This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint.
+This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint.
+
+### Parameters
+
+* **email**: The email of the relevant user.
 
 ### Examples
 
@@ -177,11 +185,15 @@ This endpoint returns `200 OK`:
 {"status": "ok"}
 ```
 
-## POST `/v1/user/<email>/behavior/<shortname>/credit`
+## POST `/v1/user/behavior/<shortname>/credit`
 
 Credit a user with a behavior.
 
-This is needed by Webmaker Applications. Requires user authorization; users other than `<email>` cannot access this endpoint. Additionally, the claim `clopenbadger:creditBehaviors` must contain `<shortname>`.
+This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint. Additionally, the claim `clopenbadger:creditBehaviors` must contain `<shortname>`.
+
+### Parameters
+
+* **email**: The email of the relevant user.
 
 ### Examples
 
