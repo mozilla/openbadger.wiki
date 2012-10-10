@@ -67,17 +67,17 @@ The following endpoints are used by Webmaker Applications:
 * POST `/v1/user/<email>/mark-all-badges-as-read`
 * POST `/v1/user/<email>/behavior/<shortname>/credit`
 
-The following endpoints are used by administrative interfaces:
+The following endpoints are used by administrative interfaces (note that many of these are undocumented and subject to change):
 
-* GET `/v1/badge/<shortname>`
-* PUT `/v1/badge/<shortname>`
-* DELETE `/v1/badge/<shortname>`
+* GET `/v1/badge/<shortname>` **undocumented**
+* PUT `/v1/badge/<shortname>` **undocumented**
+* DELETE `/v1/badge/<shortname>` **undocumented**
 * GET `/v1/behaviors`
-* GET `/v1/behavior/<shortname>`
-* PUT `/v1/behavior/<shortname>`
-* DELETE `/v1/behavior/<shortname>`
-* PUT `/v1/user/<email>`
-* DELETE `/v1/user/<email>`
+* GET `/v1/behavior/<shortname>` **undocumented**
+* PUT `/v1/behavior/<shortname>` **undocumented**
+* DELETE `/v1/behavior/<shortname>` **undocumented**
+* PUT `/v1/user/<email>` **undocumented**
+* DELETE `/v1/user/<email>` **undocumented**
 
 # Endpoints
 
