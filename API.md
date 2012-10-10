@@ -56,7 +56,7 @@ Unless otherwise noted, all timestamps are JSON numeric values representing the 
 
 ## Shortnames
 
-Each badge and behavior type has a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of the capital letters A-Z, digits 0-9, and underscores. They must also begin with a capital letter (not an underscore or digit).
+Each badge and behavior type has a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of ASCII alphanumeric characters, underscores, and hyphens. They must also begin with a letter (not an underscore or digit).
 
 # Summary
 
