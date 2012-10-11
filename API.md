@@ -101,7 +101,7 @@ This endpoint returns `200 OK`:
       "criteria": "Can log into a site that uses Persona for authentication.",
       "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
       "behavior": "LOGGED_IN",
-      "score": "1",
+      "score": 1,
       "prerequisites": ["SOME_OTHER_BADGE"]
     },
     ...
