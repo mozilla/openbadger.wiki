@@ -213,6 +213,7 @@ If no badges are awarded, this endpoint returns `200 OK`:
     "fancy-badge": {
       "name": "Fancy Badge",
       "description": "A real fancy badge",
+      "image": "http://badges.webmaker.org/badge/image/fancy-badge.png",
       "remaining": {
         "link": 10,
         "comment": 14,
