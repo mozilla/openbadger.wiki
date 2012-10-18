@@ -95,7 +95,7 @@ This endpoint returns `200 OK`:
 {
   "status": "ok",
   "badges": {
-    "FIRST_LOGIN": {
+    "first-login": {
       "name": "First Login",
       "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
       "criteria": "Can log into a site that uses Persona for authentication.",
@@ -133,7 +133,7 @@ This endpoint returns `200 OK`:
 {
   "status": "ok",
   "behaviors": {
-    "LOGGED_IN": {
+    "logged-in": {
       "description": "Number of times the user has logged in."
     },
     ...
@@ -160,10 +160,10 @@ This endpoint returns `200 OK`:
 {
   "status": "ok",
   "behaviors": {
-    "LOGGED_IN": 5
+    "logged-in": 5
   },
   "badges": {
-    "FIRST_LOGIN": {
+    "first-login": {
       "issuedOn": 1344816000,
       "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
       "isRead": false
