@@ -207,7 +207,20 @@ This is needed by Webmaker Applications. Requires user authorization; users othe
 If no badges are awarded, this endpoint returns `200 OK`:
 
 ```json
-{"status": "ok"}
+{
+  "status": "ok",
+  "progress": {
+    "fancy-badge": {
+      "name": "Fancy Badge",
+      "description": "A real fancy badge",
+      "remaining": {
+        "link": 10,
+        "comment": 14,
+        "image": 4
+      }
+    },
+    ...
+}
 ```
 
 Or, if badges are awarded, this endpoint returns `201 Created`:
@@ -216,13 +229,14 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
 { 
   "status": "awarded",
   "badges": {
-    "FIRST_LOGIN": {
+    "first-login": {
       "issuedOn": 1344816000,
       "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
       "isRead": false
     },
     ...
   }
+  "progress": { ... }
 }
 ```
 
