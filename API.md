@@ -236,7 +236,7 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
       "isRead": false
     },
     ...
-  }
+  },
   "progress": { ... }
 }
 ```
