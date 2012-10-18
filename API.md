@@ -100,9 +100,10 @@ This endpoint returns `200 OK`:
       "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
       "criteria": "Can log into a site that uses Persona for authentication.",
       "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
-      "behavior": "LOGGED_IN",
-      "score": 1,
-      "prerequisites": ["SOME_OTHER_BADGE"]
+      "behaviors": [
+        { "name": "logged-in", "score": 1 }
+      ],
+      "prerequisites": ["some-other-badge"]
     },
     ...
   }
@@ -111,7 +112,10 @@ This endpoint returns `200 OK`:
 
 `description` and `criteria` can contain HTML.
 
-`behavior` is the shortname of the behavior that must be credited `score` times in order for the badge to be awarded. It can be null, if the badge is solely awarded based on prerequisites.
+`behavior` is an array of objects, each object containing the shortname
+of the behavior and the `score` for the behavior, which is the amount of
+times the behavior must be credited before the badge is awarded. If the
+array is empty, the badge is awarded based entirely on prerequisites.
 
 `prerequisites` is a list of badge shortnames that are required to earn the badge.
 
