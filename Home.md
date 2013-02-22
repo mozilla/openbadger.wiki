@@ -67,3 +67,4 @@ The Openbadges.org implementation uses a custom JS framework for issuing the ass
 
 *Open Questions*:
 How do we localize the badges?  is this an OBI thing, or a openbadger thing?
+
