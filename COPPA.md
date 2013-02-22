@@ -10,29 +10,29 @@ _Issuer_ - the badge issuer.
 
 ## Offline Badge
 
-1) Learner is given a badge claim code and a URL to visit to claim the badge.
+1. Learner is given a badge claim code and a URL to visit to claim the badge.
 
-2) Learner goes to the URL, and enters the claim code.
+2. Learner goes to the URL, and enters the claim code.
 
-3) Learner is directed to the sign in page, which presents two workflows one for under 13 and one for over 13.
+3. Learner is directed to the sign in page, which presents two workflows one for under 13 and one for over 13.
 
-4) Learner chooses under 13.
+4. Learner chooses under 13.
 
-5) Learner is asked to enter their name, their parent / guardian's name, and their parent guardian's email.
+5. Learner is asked to enter their name, their parent / guardian's name, and their parent guardian's email.
 
-6) Learner is told that their badge is being held, and as soon as their parent / guardian approves, the badge will be ready for them.
+6. Learner is told that their badge is being held, and as soon as their parent / guardian approves, the badge will be ready for them.
 
-7) The parent / guardian recieves an email which tells them about the program and asks them to accept the badge for the earner.
+7. The parent / guardian recieves an email which tells them about the program and asks them to accept the badge for the earner.
 
-8) Parent / guardian clicks through to acceptance page that asks them to sign in with a Persona account.
+8. Parent / guardian clicks through to acceptance page that asks them to sign in with a Persona account.
 
-8) The parent / guardian recieves a link to the accepted badge to show the learner.
+8. The parent / guardian recieves a link to the accepted badge to show the learner.
 
 ## Online Badge
 
-1) Learner earns a badge in an online program.
+1. Learner earns a badge in an online program.
 
-2) The Learner is directed to an Open Badger claim page.
+2. The Learner is directed to an Open Badger claim page.
 
 *steps 3+ above*
 
