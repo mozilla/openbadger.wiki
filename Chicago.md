@@ -8,6 +8,8 @@ In Summer 2013, Open Badger will be used to issue open badges as part of the Sum
 
 1. Multiple organizations per instance of Open Badger. [57](https://github.com/mozilla/openbadger/issues/57)
 2. COPPA compliant workflow for users under the age of 13. [58](https://github.com/mozilla/openbadger/issues/58) 
+3. White label design to make it more flexible and not Moz branded by default.
+3. Add ability for orgs to issue badges via an administrative panel.
 3. Extend organization definition to include more detailed description of individual programs.(TBD)
 3. Feed of all program information, to be consumed by the program
 portal. [59](https://github.com/mozilla/openbadger/issues/59)
