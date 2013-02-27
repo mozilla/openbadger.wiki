@@ -10,9 +10,9 @@ The following scenarios will be enabled by features worked on in the coming week
 
 ### The learners first badge
 
-1. _Onsite Badge_ The learner attends a program at a library on robotics. When the program is complete, they receive a printed paper that includes a url and a claim code. When they visit the url, they're prompted to enter the claim code. When they enter the claim code, they're issued a badge for completing the program, which is then pushed to their backpack. If the user is under the age of 13, they're asked for a parent's email address. The parent is emailed, and asked to confirm the badge. [multi-org] [COPPA] [admin]
+1. _Onsite Badge_ The learner attends a program at a library on robotics. When the program is complete, they receive a printed paper that includes a url and a claim code. When they visit the url, they're prompted to enter the claim code. When they enter the claim code, they're issued a badge for completing the program, which is then pushed to their backpack. If the user is under the age of 13, they're asked for a parent's email address. The parent is emailed, and asked to confirm the badge. requires: multi-org COPPA admin
 
-2. _Finding Portal Programs_ The learner sees an ad on a bus for the CSOL and goes to the CSOL Portal. They find a listing of available programs and filter them based on their interests. Filters include things like location, STEAM classification and age level. When the learner finds a program they're interested in, they click through to the issuer's site where they find details about participating in the program. [org-programs] [consume] [feed]
+2. [_Finding Portal Programs_](https://github.com/mozilla/CSOL-site/issues/3) The learner sees an ad on a bus for the CSOL and goes to the CSOL Portal. They find a listing of available programs and filter them based on their interests. Filters include things like location, STEAM classification and age level. When the learner finds a program they're interested in, they click through to the issuer's site where they find details about participating in the program. requires: org-programs consume feed
 
 3. _Finding an Online Challenge_ The learner finds a program through the CSOL portal that takes them to an online challenge. The challenge is listed on the CSOL portal the same way any other program is listed. A filter is available to show "available online". When the learner visits the online challenge, they may be prompted to create a user account on that site to complete the challenge.
 
@@ -20,7 +20,7 @@ The following scenarios will be enabled by features worked on in the coming week
 
 ### Portal specific
 
-5. _Creating a CSOL account_ The learner arrives at the CSOL portal and chooses to create an account. By creating an account, the user is creating an account that Open Badger can use to issue badges, the backpack can use to carry badges, and the trust pieces necessary for Open Badger to push badges to the backpack automatically. [user]
+5. _Creating a CSOL account_ The learner arrives at the CSOL portal and chooses to create an account. By creating an account, the user is creating an account that Open Badger can use to issue badges, the backpack can use to carry badges, and the trust pieces necessary for Open Badger to push badges to the backpack automatically. requires user
 
 ### The learner finds another program to participate in
 
