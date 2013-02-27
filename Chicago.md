@@ -51,3 +51,14 @@ Some pieces of the program will be developed in the Mozilla Backpack,
 
 1. [COPPA] COPPA compliant workflow for users under the age of 13.
 2. [recommend] Recommend programs similar to the badges you've earned.
+
+## Timeline
+
+Work will be grouped into 2 week milestones,
+
+[0 Mise en Place 3/08/13](https://github.com/mozilla/openbadger/issues?milestone=9&state=open)
+[1 Applesauce 3/22/13](https://github.com/mozilla/openbadger/issues?milestone=4&state=open)
+[2 Banana Bread 4/5/13](https://github.com/mozilla/openbadger/issues?milestone=5&state=open)
+[3 Cucumber 4/19/13](https://github.com/mozilla/openbadger/issues?milestone=6&state=open)
+[4 Dumpling 5/3/13](https://github.com/mozilla/openbadger/issues?milestone=7&state=open)
+[5 Egg Salad 5/17/13](https://github.com/mozilla/openbadger/issues?milestone=8&state=open)
