@@ -2,9 +2,9 @@
 
 # Introduction
 
-The primary consumers of the Clopenbadger API are **Webmaker Applications** (e.g. [Thimble], [Popcorn Maker]).
+The primary consumers of the Open Badger API are **Webmaker Applications** (e.g. [Thimble], [Popcorn Maker]).
 
-Clopenbadger is based the idea of crediting users for behaviors and offering them badges based on those behaviors. It is inspired by the [Badgeville][] API.
+Open Badger is based the idea of crediting users for behaviors and offering them badges based on those behaviors. It is inspired by the [Badgeville][] API.
 
 # Security Model
 
@@ -14,7 +14,7 @@ Requests made on behalf of users must have the `prn` claim set to a string repre
 
 ## Future Security Considerations
 
-*This section describes potential functionality that may be added to Clopenbadger in the future, and does not reflect the current state of the software.*
+*This section describes potential functionality that may be added to Open Badger in the future, and does not reflect the current state of the software.*
 
 Like Badgeville, we'll eventually implement a per-behavior rate-limiting mechanism to prevent abuse of the system.
 

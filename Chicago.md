@@ -13,8 +13,9 @@ The following scenarios will be enabled by features worked on in the coming week
 1. [multiple-orgs] Multiple organizations per instance of Open Badger. [57](https://github.com/mozilla/openbadger/issues/57)
 2. [COPPA] COPPA compliant workflow for users under the age of 13. [58](https://github.com/mozilla/openbadger/issues/58) 
 3. [org-def] Extend organization definition to include more detailed description of individual programs.(TBD)
-3. [feed] Feed of all program information, to be consumed by the program
-portal. [59](https://github.com/mozilla/openbadger/issues/59)
+3. [whitelabel] White label design to make it more flexible and not Moz branded by default.
+3. [feed] Feed of all program information, to be consumed by the program portal. [59](https://github.com/mozilla/openbadger/issues/59)
+3. [issue] Add ability for orgs to issue badges via an administrative panel.
 3. [consume] Consume feeds of program information from other issuer platforms. [60](https://github.com/mozilla/openbadger/issues/60)
 4. [user] Extend user model. (TBD)
 
