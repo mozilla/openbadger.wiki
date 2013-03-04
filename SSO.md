@@ -8,7 +8,7 @@ The [Chicago](Chicago) summer of learning portal needs several key apps to act a
 
 Create a single sign on service that uses features of Persona to allow authentication to be be shared between applications. Although the concept is similar to traditional SSO services, the implementation is different and leverages specific features of Persona.
 
-The Open Badges issue mozilla/openbadges/#524 describes the core process. Additional features will be added to the service, including information about the user and a flag set that signals if the user is under the age of 13.
+The Open Badges issue [524](http://github.com/mozilla/openbadges/issues/524) describes the core process. Additional features will be added to the service, including information about the user and a flag set that signals if the user is under the age of 13.
 
 ## Participant requirements
 
