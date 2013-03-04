@@ -19,3 +19,4 @@ Although the core implementation is straightforward, participants will be access
 3. COPPA compliance review by Mozilla counsel
 4. Platform code review by Open Badges team
 5. Applications will be hosted by Mozilla on Mozilla hardware. Direct access to data will be dependent on Mozilla privacy review.
+6. Applications will need white label design, so that UI is consistent across applications. Design feedback will come from partner design firm.
