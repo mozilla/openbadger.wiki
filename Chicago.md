@@ -10,13 +10,13 @@ The following scenarios will be enabled by features worked on in the coming week
 
 ### The learners first badge
 
-1. _Onsite Badge_ The learner attends a program at a library on robotics. When the program is complete, they receive a printed paper that includes a url and a claim code. When they visit the url, they're prompted to enter the claim code. When they enter the claim code, they're issued a badge for completing the program, which is then pushed to their backpack. If the user is under the age of 13, they're asked for a parent's email address. The parent is emailed, and asked to confirm the badge. requires: multi-org COPPA admin
+1. _Onsite Badge_ The learner attends a program at a library on robotics. When the program is complete, they receive a printed paper that includes a url and a claim code. When they visit the url, they're prompted to enter the claim code. The learner is given a claim code that also identifies if they are over or under 13. When they enter the claim code, they're issued a badge for completing the program, which is then pushed to their backpack. requires: multi-org COPPA admin
 
 2. [_Finding Portal Programs_](https://github.com/mozilla/CSOL-site/issues/3) The learner sees an ad on a bus for the CSOL and goes to the CSOL Portal. They find a listing of available programs and filter them based on their interests. Filters include things like location, STEAM classification and age level. When the learner finds a program they're interested in, they click through to the issuer's site where they find details about participating in the program. requires: org-programs consume feed
 
 3. _Finding an Online Challenge_ The learner finds a program through the CSOL portal that takes them to an online challenge. The challenge is listed on the CSOL portal the same way any other program is listed. A filter is available to show "available online". When the learner visits the online challenge, they may be prompted to create a user account on that site to complete the challenge.
 
-4. _Doing an Online Challenge_ The learner participates in the online platform challenge entirely through the iRemix site, where they have created a separate account. When the learner is done with their work, they submit the artifact through the iRemix site. When the challenge is complete and a badge is awarded, it can be pushed to the backpack. Alternatively, iRemix can issue the badge through Open Badger, using the provided API. (this is how Webmaker / Thimble issues badges)
+4. _Doing an Online Challenge_ The learner participates in the online platform challenge through Open Badger. The learner finds links to the work they need to do, and where to submit the final work. When the learner is done with their work, they submit a link to the published artifact on the Open Badger site. An evaluator confirms the artifact and submits awards the user a badge. The learner finds out about the badge through an email.
 
 ### Portal specific
 
@@ -26,12 +26,6 @@ The following scenarios will be enabled by features worked on in the coming week
 
 1. _Through the backpack_ [recommend]
 
-## iRemix / Challenge Platform Features (applies to all Issuers)
-
-1. Provide feed of available programs / organizations.
-2. Submit badge data to Open Badger for any badges that could result in a cumulative "leveling up" badge. i.e. city badges.
-
-
 ## Open Badger Features
 
 1. [multi-org] Multiple organizations per instance of Open Badger. [57](https://github.com/mozilla/openbadger/issues/57)
@@ -40,7 +34,6 @@ The following scenarios will be enabled by features worked on in the coming week
 3. [white-label] White label design to make it more flexible and not Moz branded by default.
 3. [feed] Feed of all program information, to be consumed by the program portal. [59](https://github.com/mozilla/openbadger/issues/59)
 3. [admin] Add ability for orgs to issue badges via an administrative panel.
-3. [consume] Consume feeds of program information from other issuer platforms. [60](https://github.com/mozilla/openbadger/issues/60)
 4. [user] Extend user model. (TBD)
 
 ## CSOL Portal Features
@@ -51,14 +44,3 @@ Some pieces of the program will be developed in the Mozilla Backpack,
 
 1. [COPPA] COPPA compliant workflow for users under the age of 13.
 2. [recommend] Recommend programs similar to the badges you've earned.
-
-## Timeline
-
-Work will be grouped into 2 week milestones,
-
-* [0 Mise en Place 3/08/13](https://github.com/mozilla/openbadger/issues?milestone=9&state=open)
-* [1 Applesauce 3/22/13](https://github.com/mozilla/openbadger/issues?milestone=4&state=open)
-* [2 Banana Bread 4/5/13](https://github.com/mozilla/openbadger/issues?milestone=5&state=open)
-* [3 Cucumber 4/19/13](https://github.com/mozilla/openbadger/issues?milestone=6&state=open)
-* [4 Dumpling 5/3/13](https://github.com/mozilla/openbadger/issues?milestone=7&state=open)
-* [5 Egg Salad 5/17/13](https://github.com/mozilla/openbadger/issues?milestone=8&state=open)
