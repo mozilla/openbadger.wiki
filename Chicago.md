@@ -38,6 +38,8 @@ The following scenarios will be enabled by features worked on in the coming week
 
 ## CSOL Portal Features
 
+## SSO Platform
+
 ## Backpack Features
 
 Some pieces of the program will be developed in the Mozilla Backpack,
