@@ -14,7 +14,7 @@ The API can be used anonymously, or on behalf of the users of Webmaker Applicati
 
 Requests made on behalf of users must have the `prn` claim set to a string representing the relevant user's email address in the JWT.
 
-Note: for CSOL, 
+Note: for CSOL, **finish this section? Chris, what were you going to say?**
 
 ## Example
 
@@ -23,7 +23,7 @@ Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar
 ```json
 {
   "iss": "https://thimble.webmaker.org",
-  "aud": "https://clopenbadger.webmaker.org",
+  "aud": "https://badges.webmaker.org",
   "prn": "foo@bar.org",
   "exp": 1300819380
 }
@@ -203,12 +203,37 @@ Or, if badges are awarded, this endpoint returns `201 Created`:
 ```
 
 ## POST `/v2/user/badge/<shortname>/award`
+Award a badge directly to a user.
 
-## GET `/v2/badge/<shortname>/claimcodes?count=<count to retrieve>`
+### Request Parameters
+* **auth**: The JWT corresponding to the user making the request.
+* **email**: The email of the relevant user.
 
-## POST `/v2/badge/create`
+
+### Response Codes
+* `201 Created` – New badge was awarded.
+* `400 Bad Request` – Missing or invalid parameters.
+* `409 Conflict` – User already has the badge.
+
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
+* **url**: URL for the badge assertion.
+
+## GET `/v2/badge/<shortname>/claimcodes`
+Get a list of claim codes for a specific badge class.
+
+
+## Request Parameters
+* **auth**: The JWT corresponding to the user making the request.
+* **count**: How many claim codes to retrieve. Defaults to 100. Set to 0 for unlimited.
+* **page**: Which page of results to retrieve. Note, this parameter only makes sense if **count** is set to a number lower than the total amount of claim codes.
+
+
+## POST `/v2/badges`
 
 ## GET `/v2/user/recommendations`
+
 
   [Badgeville]: http://www.badgeville.com/
   [Thimble]: https://github.com/mozilla/webpagemaker
