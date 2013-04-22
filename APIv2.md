@@ -239,9 +239,8 @@ Get a list of claim codes for a specific badge class.
 Create new claimcodes for a badge.
 
 ### Request Parameters
-**claimcodes**: Array of claimcodes to add for a badge. Note that claimcodes must be universally unique across all badge classes, are not case sensitive, and any spaces in the name will be replaced with hypens. 
-**strict** (optional): Boolean, don't allow for partial acceptance – if
-any claimcode is rejected, reject the whole batch.
+* **claimcodes**: Array of claimcodes to add for a badge. Note that claimcodes must be universally unique across all badge classes, are not case sensitive, and any spaces in the name will be replaced with hypens. 
+* **strict** (optional): Boolean, don't allow for partial acceptance (if any claimcode is rejected, reject the whole batch).
 
 ### Response Codes
 * `201 Created`: All claimcodes were successfully created.
