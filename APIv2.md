@@ -14,8 +14,6 @@ The API can be used anonymously, or on behalf of the users of Webmaker Applicati
 
 Requests made on behalf of users must have the `prn` claim set to a string representing the relevant user's email address in the JWT.
 
-Note: for CSOL, **finish this section? Chris, what were you going to say?**
-
 ## Example
 
 Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar.org with `HYPERLINK` and `HTML_COMMENT` behaviors.
@@ -257,7 +255,8 @@ Create new claimcodes for a badge.
 Create a random set of claimcodes for a badge. Claims will be in the form of `"<adverb>-<adjective>-<noun>"`.
 
 ### Request Parameters
-* **count**: How many codes to generate. Maximum of 100. **CHRIS: what is an acceptable maximum? I don't know how people are going to use this**.
+* **count**: How many codes to generate. Maximum of 1000. 
+* **links**: If links is added, generate the claim codes as links, ie. `http://openbadgersite.com/claim?claim=fancy-claim-code`
 
 ### Response Codes
 * `201 Created`: Claimcodes were created.
@@ -267,35 +266,6 @@ Create a random set of claimcodes for a badge. Claims will be in the form of `"<
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request was totally bad for any reason, will return `"error"`.
 * **accepted**: Array of accepted codes.
 * **rejected**: Will be an empty array.
-
-
-
-## POST `/v2/badges`
-Create a new badge class
-
-### Request Parameters
-* **issuerId**: Identifier for the intended issuer of this badge. **CHRIS: we will need someway to a) create distinct issuers, and b) expose that ID to parties wishing to use this API. Should there be another API to create issuing organizations? Or is that something that should be done upfront through the UI?**
-* **shortname** (optional): A computer-readable name of the badge. Must contain only letters, numbers, dashes, and underscores. A unique shortname will be generated if one is not provided.
-* **name**: Name of the badge.
-* **description**: Description of the badge.
-* **criteriaType**: Either "html" or "url".
-* **criteria**: If criteria type is "html", this is expected to be the raw html for the criteria, which OpenBadger will create a page for and host. If the criteria type is "url", this is expected to be an absolute url to the existing criteria page.
-* **imageUrl**: URL pointing to the image of the badge.
-* **tags** (optional): Array of short tags that describe the badge.
-* **alignments** (optional): Array of alignment objects with the following properties:
-  * **name**: Name of the alignment
-  * **url**: URL pointing to an official long description of the standard.
-  * **description** (optional): Short description of the standard.
-
-### Response Codes
-* `201 Created`: New badge class was created.
-* `400 Bad Request`: Missing or invalid parameters.
-* `409 Conflict`: A badge with that shortname already exists.
-
-### Response Parameters
-* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
-* **shortname**: The shortname of the badge.
-* **url**: URL for the hosted JSON definition of the badge.
 
 
 
