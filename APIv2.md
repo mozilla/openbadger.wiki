@@ -235,6 +235,41 @@ Get a list of claim codes for a specific badge class.
   * **claimed**: Boolean for whether it's claimed or not
 
 
+## POST `/v2/badge/<shortname>/claimcodes`
+Create new claimcodes for a badge.
+
+### Request Parameters
+**claimcodes**: Array of claimcodes to add for a badge. Note that claimcodes must be universally unique across all badge classes, are not case sensitive, and any spaces in the name will be replaced with hypens. 
+**strict** (optional): Boolean, don't allow for partial acceptance – if
+any claimcode is rejected, reject the whole batch.
+
+### Response Codes
+`201 Created`: All claimcodes were successfully created.
+`202 Accepted`: Some claimcodes were accepted, but there was a problem accepting some others (likely due to a name conflict, as claimcodes must be universally unique). This will never be returned if `strict` is set to true.
+`400 Bad Request`: Missing or invalid parameters.
+`409 Conflict`: All of the claimcodes were rejected due to conflict.
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If some codes were accepted and others were rejected, the status will be `"mixed"`. If the request was totally bad for any reason, will return `"error"`.
+* **accepted**: Array of accepted codes.
+* **rejected**: Array of rejected codes.
+
+## POST `/v2/badge/<shortname>/claimcodes/random`
+Create a random set of claimcodes for a badge. Claims will be in the form of "<adverb>-<adjective>-<noun>".
+
+### Request Parameters
+* **count**: How many codes to generate. Maximum of 100. **CHRIS: what is an acceptable maximum? I don't know how people are going to use this**.
+
+### Response Codes
+`201 Created`: Claimcodes were created.
+`400 Bad Request`: Missing or invalid parameters.
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request was totally bad for any reason, will return `"error"`.
+* **accepted**: Array of accepted codes.
+* **rejected**: Will be an empty array.
+
+
 
 ## POST `/v2/badges`
 Create a new badge class
