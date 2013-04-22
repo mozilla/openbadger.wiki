@@ -65,13 +65,11 @@ The following endpoints are available to applications:
 # Endpoints
 
 ## GET `/v2/badges`
-
 Get information about all existing badge classes.
 
 This is needed by Webmaker Applications to show information about available badges to users. It requires no authorization.
 
 ### Example
-
 This endpoint returns `200 OK`:
 
 ```json
@@ -103,18 +101,15 @@ array is empty, the badge is awarded based entirely on prerequisites.
 `prerequisites` is a list of badge shortnames that are required to earn the badge.
 
 ## GET `/v1/user`
-
 Get information on a user's behavior and badge information.
 
 This is needed by Webmaker Applications to display information about earned badges to users. Requires user authorization; users other than `email` cannot access this endpoint.
 
 ### Parameters
-
 * **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
 ### Example
-
 This endpoint returns `200 OK`:
 
 ```json
@@ -134,13 +129,11 @@ This endpoint returns `200 OK`:
 ```
 
 ## POST `/v2/user/mark-all-badges-as-read`
-
 Mark all badges as read.
 
 This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint.
 
 ### Parameters
-
 * **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
@@ -152,19 +145,17 @@ This endpoint returns `200 OK`:
 {"status": "ok"}
 ```
 
-## POST `/v2/user/behavior/<shortname>/credit`
 
+## POST `/v2/user/behavior/<shortname>/credit`
 Credit a user with a behavior.
 
 This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint. Additionally, the claim `clopenbadger:creditBehaviors` must contain `<shortname>`.
 
 ### Parameters
-
 * **auth**: The JWT corresponding to the user making the request.
 * **email**: The email of the relevant user.
 
 ### Examples
-
 If no badges are awarded, this endpoint returns `200 OK`:
 
 ```json
@@ -211,28 +202,93 @@ Award a badge directly to a user.
 
 
 ### Response Codes
-* `201 Created` – New badge was awarded.
-* `400 Bad Request` – Missing or invalid parameters.
-* `409 Conflict` – User already has the badge.
+* `201 Created`: New badge was awarded.
+* `400 Bad Request`: Missing or invalid parameters.
+* `409 Conflict`: User already has the badge.
 
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
 * **url**: URL for the badge assertion.
 
+
+
+
 ## GET `/v2/badge/<shortname>/claimcodes`
 Get a list of claim codes for a specific badge class.
 
-
-## Request Parameters
+### Request Parameters
 * **auth**: The JWT corresponding to the user making the request.
-* **count**: How many claim codes to retrieve. Defaults to 100. Set to 0 for unlimited.
-* **page**: Which page of results to retrieve. Note, this parameter only makes sense if **count** is set to a number lower than the total amount of claim codes.
+* **count** (optional): How many claim codes to retrieve. Defaults to 100. Set to 0 for unlimited.
+* **page** (optional): Which page of results to retrieve. Note, this parameter only makes sense if **count** is set to a number lower than the total amount of claim codes. Defaults to 1.
+* **unclaimed** (optional): If set to true, will only show unclaimed badges. Defaults to false.
+
+### Response Codes
+* `200 OK`: Everything's OK, claim codes should be returned.
+* `404 Not Found`: Could not find a badge with that shortname.
+* `400 Bad Request`: Missing or invalid parameters.
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
+* **claimcodes**: Array of objects with the following properties:
+  * **code**: The claim code
+  * **claimed**: Boolean for whether it's claimed or not
+
 
 
 ## POST `/v2/badges`
+Create a new badge class
+
+### Request Parameters
+* **issuerId**: Identifier for the intended issuer of this badge. **CHRIS: we will need someway to a) create distinct issuers, and b) expose that ID to parties wishing to use this API. Should there be another API to create issuing organizations? Or is that something that should be done upfront through the UI?**
+* **shortname** (optional): A computer-readable name of the badge. Must contain only letters, numbers, dashes, and underscores. A unique shortname will be generated if one is not provided.
+* **name**: Name of the badge.
+* **description**: Description of the badge.
+* **criteriaType**: Either "html" or "url".
+* **criteria**: If criteria type is "html", this is expected to be the raw html for the criteria, which OpenBadger will create a page for and host. If the criteria type is "url", this is expected to be an absolute url to the existing criteria page.
+* **imageUrl**: URL pointing to the image of the badge.
+* **tags** (optional): Array of short tags that describe the badge.
+* **alignments** (optional): Array of alignment objects with the following properties:
+  * **name**: Name of the alignment
+  * **url**: URL pointing to an official long description of the standard.
+  * **description** (optional): Short description of the standard.
+
+### Response Codes
+* `201 Created`: New badge class was created.
+* `400 Bad Request`: Missing or invalid parameters.
+* `409 Conflict`: A badge with that shortname already exists.
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
+* **shortname**: The shortname of the badge.
+* **url**: URL for the hosted JSON definition of the badge.
+
+
 
 ## GET `/v2/user/recommendations`
+Get a list of recommended "next badges" for a user to earn based on the badges that user has already earned.
+
+### Request Parameters
+* **email**: Email address for the user.
+
+### Response Codes
+* `200 OK`: Everything's good, should get back recommendations. Note that if there are no recommendations to give, the `badges` array will be empty.
+* `404 Not Found`: The user with the specified email address could not be found.
+* `400 Bad Request`: Missing or invalid parameters.
+
+
+### Response Parameters
+* **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
+* **badges**: Array of badge objects. Properties for each object are:
+  * **url**: URL for the hosted JSON definition of the badge.
+  * **name**: Name of the badge.
+  * **description**: Description of the badge.
+  * **image**: URL for the image of the badge.
+  * **criteria**: URL for the criteria of the badge.
+  * **issuer**: URL for the JSON file that describes the issuer.
+  * **alignment**: Array of alignment objects (may be empty).
+  * **tags**: Array of tags for the badge (may be empty).
+
 
 
   [Badgeville]: http://www.badgeville.com/
