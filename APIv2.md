@@ -211,7 +211,6 @@ Award a badge directly to a user.
 
 
 
-
 ## GET `/v2/badge/<shortname>/claimcodes`
 Get a list of claim codes for a specific badge class.
 
@@ -228,6 +227,7 @@ Get a list of claim codes for a specific badge class.
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request is bad for any reason, contains the literal string `"error"`.
+* **claimUrl**: URL where a user can go to use the claim codes.
 * **claimcodes**: Array of objects with the following properties:
   * **code**: The claim code
   * **claimed**: Boolean for whether it's claimed or not
@@ -248,6 +248,7 @@ Create new claimcodes for a badge.
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If some codes were accepted and others were rejected, the status will be `"mixed"`. If the request was totally bad for any reason, will return `"error"`.
+* **claimUrl**: URL where a user can go to use the claim codes.
 * **accepted**: Array of accepted codes.
 * **rejected**: Array of rejected codes.
 
@@ -255,8 +256,7 @@ Create new claimcodes for a badge.
 Create a random set of claimcodes for a badge. Claims will be in the form of `"<adverb>-<adjective>-<noun>"`.
 
 ### Request Parameters
-* **count**: How many codes to generate. Maximum of 1000. 
-* **links**: If links is added, generate the claim codes as links, ie. `http://openbadgersite.com/claim?claim=fancy-claim-code`
+* **count**: How many codes to generate. Maximum of 200.
 
 ### Response Codes
 * `201 Created`: Claimcodes were created.
@@ -264,9 +264,9 @@ Create a random set of claimcodes for a badge. Claims will be in the form of `"<
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request was totally bad for any reason, will return `"error"`.
+* **claimUrl**: URL where a user can go to use the claim codes.
 * **accepted**: Array of accepted codes.
 * **rejected**: Will be an empty array.
-
 
 
 ## GET `/v2/user/recommendations`
