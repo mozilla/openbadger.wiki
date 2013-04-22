@@ -255,7 +255,7 @@ any claimcode is rejected, reject the whole batch.
 * **rejected**: Array of rejected codes.
 
 ## POST `/v2/badge/<shortname>/claimcodes/random`
-Create a random set of claimcodes for a badge. Claims will be in the form of "<adverb>-<adjective>-<noun>".
+Create a random set of claimcodes for a badge. Claims will be in the form of `"<adverb>-<adjective>-<noun>"`.
 
 ### Request Parameters
 * **count**: How many codes to generate. Maximum of 100. **CHRIS: what is an acceptable maximum? I don't know how people are going to use this**.
