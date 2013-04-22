@@ -244,10 +244,10 @@ Create new claimcodes for a badge.
 any claimcode is rejected, reject the whole batch.
 
 ### Response Codes
-`201 Created`: All claimcodes were successfully created.
-`202 Accepted`: Some claimcodes were accepted, but there was a problem accepting some others (likely due to a name conflict, as claimcodes must be universally unique). This will never be returned if `strict` is set to true.
-`400 Bad Request`: Missing or invalid parameters.
-`409 Conflict`: All of the claimcodes were rejected due to conflict.
+* `201 Created`: All claimcodes were successfully created.
+* `202 Accepted`: Some claimcodes were accepted, but there was a problem accepting some others (likely due to a name conflict, as claimcodes must be universally unique). This will never be returned if `strict` is set to true.
+* `400 Bad Request`: Missing or invalid parameters.
+* `409 Conflict`: All of the claimcodes were rejected due to conflict.
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If some codes were accepted and others were rejected, the status will be `"mixed"`. If the request was totally bad for any reason, will return `"error"`.
@@ -261,8 +261,8 @@ Create a random set of claimcodes for a badge. Claims will be in the form of `"<
 * **count**: How many codes to generate. Maximum of 100. **CHRIS: what is an acceptable maximum? I don't know how people are going to use this**.
 
 ### Response Codes
-`201 Created`: Claimcodes were created.
-`400 Bad Request`: Missing or invalid parameters.
+* `201 Created`: Claimcodes were created.
+* `400 Bad Request`: Missing or invalid parameters.
 
 ### Response Parameters
 * **status**: Status of the request. If the request is good, contains with the literal string `"ok"`. If the request was totally bad for any reason, will return `"error"`.
