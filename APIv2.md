@@ -82,7 +82,19 @@ This endpoint returns `200 OK`:
       "behaviors": [
         { "name": "logged-in", "score": 1 }
       ],
-      "prerequisites": ["some-other-badge"]
+      "prerequisites": ["some-other-badge"],
+      "issuer": {
+        "shortname": "some-org",
+        "name": "Some Organization",
+        "url": "http://some.org"
+      },
+      "program": {
+        "shortname": "some-org-p1",
+        "name": "My Program",
+        "url": "http://some.org/p1"
+      },
+      "tags": ["13-18", "S", "T", "online"],
+      "rubric": { ... }
     },
     ...
   }
@@ -97,6 +109,15 @@ times the behavior must be credited before the badge is awarded. If the
 array is empty, the badge is awarded based entirely on prerequisites.
 
 `prerequisites` is a list of badge shortnames that are required to earn the badge.
+
+`issuer` and `program` are the issuer and program the badge belongs to, if any.
+*Not sure if these should just be shortname, fleshed out by subsequent API calls?*
+
+`tags` is a list of the badge's tags.
+
+`rubric` is the badge's evaluation rubric, if one has been defined.
+*It's not 100% clear to me that this belongs here if OpenBadger doesn't know about assessment.
+It's the rubric in whatever format Aestimia needs.*
 
 ## GET `/v1/user`
 Get information on a user's behavior and badge information.
@@ -292,6 +313,47 @@ Get a list of recommended "next badges" for a user to earn based on the badges t
   * **issuer**: URL for the JSON file that describes the issuer.
   * **alignment**: Array of alignment objects (may be empty).
   * **tags**: Array of tags for the badge (may be empty).
+
+## GET `/v2/issuers`
+Get information about all existing issuers.
+
+This is needed by the CSOL About page to show the organizations involved in the Chicago Summer of Learning.
+
+### Example
+```javascript
+{
+  "status": "ok",
+  "issuers": {
+    "some-chicago": { "name": "Some Chicago Org", "url": "www.somechicago.org" },
+    "another-chicago": { "name": "Another Org", "url": "www.another.org" }
+  }
+}
+```
+
+## GET `/v2/programs`
+Get information about all existing programs.
+
+### Filters
+If specified, results should only include entries where the entry value matches or includes the filter value.
+
+  * `issuer` - issuer shortname
+  * `tags` - list of tags the entry must have all of\*\*
+
+\*\* This assumes CSOL filters like category, age range, badge type, etc. will all be tags within OpenBadger, rather than building more CSOL-specific data attributes into it.
+
+### Response Parameters
+
+  * `status`
+  * `programs`: Hash of programs keyed by shortname
+    * `issuer`
+      * `name`
+      * `url`
+    * `image` 
+    * `title`
+    * `description`
+    * `date`
+    * `url`
+    * `earnable badges`: hash of badge {`name`, `image`} objects keyed by `shortname`
 
 
 
