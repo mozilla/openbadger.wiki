@@ -373,7 +373,7 @@ If specified, results should only include entries where the entry value matches 
   * `issuer` - issuer shortname
   * `tags` - list of tags the entry must have all of\*\*
 
-\*\* _This assumes CSOL filters like category, age range, badge type, etc. will all be tags within OpenBadger, rather than building more CSOL-specific data attributes into it._
+\*\* _This assumes CSOL filters like category, age range, badge type, etc. will all be tags within OpenBadger, rather than building more CSOL-specific data attributes into it. Perhaps [machine tags]!_
 
 ### Example
 ```javascript
@@ -419,3 +419,4 @@ Get information about a single program.
   [RFC 3339]: http://tools.ietf.org/html/rfc3339
   [Example JWT]: http://tools.ietf.org/id/draft-ietf-oauth-json-web-token-03.html#rfc.section.3.1
   [CSOL]: http://chicagosummeroflearning.org
+  [machine tags]: http://tagaholic.me/2009/03/26/what-are-machine-tags.html
