@@ -151,6 +151,8 @@ This endpoint returns `200 OK`:
 }
 ```
 
+Same data as above, for a single badge.
+
 ## GET `/v1/user`
 Get information on a user's behavior and badge information.
 
