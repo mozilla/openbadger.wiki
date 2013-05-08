@@ -339,23 +339,44 @@ If specified, results should only include entries where the entry value matches 
   * `issuer` - issuer shortname
   * `tags` - list of tags the entry must have all of\*\*
 
-\*\* This assumes CSOL filters like category, age range, badge type, etc. will all be tags within OpenBadger, rather than building more CSOL-specific data attributes into it.
+\*\* _This assumes CSOL filters like category, age range, badge type, etc. will all be tags within OpenBadger, rather than building more CSOL-specific data attributes into it._
 
-### Response Parameters
+### Example
+```javascript
+{
+  "prog-a": {
+    "image": "http://some.org/program/image",
+    "name": "My Program",
+  },
+  ...
+}
+```
 
-  * `status`
-  * `programs`: Hash of programs keyed by shortname
-    * `issuer`
-      * `name`
-      * `url`
-    * `image` 
-    * `title`
-    * `description`
-    * `date`
-    * `url`
-    * `earnable badges`: hash of badge {`name`, `image`} objects keyed by `shortname`
+## GET `/v2/program/<shortname>`
+Get information about a single program.
 
-
+### Example
+```javascript
+{
+  "status": "ok",
+  "issuer": {
+    "name": "Some Org",
+    "url": "http://some.org"
+  },
+  "image": "http://some.org/program/image",
+  "name": "My Program",
+  "description": "In my program you do stuff.",
+  "date": 1344816000,
+  "url": "http://some.org/program.html"
+  "earnable badges": {
+    "foo-badge": { 
+      "name": "Foo Badge", 
+      "image": "http://some.org/program/foo-badge.png"
+    },
+    ...
+  }
+}
+```
 
   [Badgeville]: http://www.badgeville.com/
   [Thimble]: https://github.com/mozilla/webpagemaker
