@@ -128,26 +128,28 @@ This endpoint returns `200 OK`:
 ```json
 {
   "status": "ok",
-  "name": "First Login",
-  "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
-  "criteria": "Can log into a site that uses Persona for authentication.",
-  "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
-  "behaviors": [
-    { "name": "logged-in", "score": 1 }
-  ],
-  "prerequisites": ["some-other-badge"],
-  "issuer": {
-    "shortname": "some-org",
-    "name": "Some Organization",
-    "url": "http://some.org"
-  },
-  "program": {
-    "shortname": "some-org-p1",
-    "name": "My Program",
-    "url": "http://some.org/p1"
-  },
-  "tags": ["13-18", "S", "T", "online"],
-  "rubric": { ... }
+  "badge": {
+    "name": "First Login",
+    "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
+    "criteria": "Can log into a site that uses Persona for authentication.",
+    "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
+    "behaviors": [
+      { "name": "logged-in", "score": 1 }
+    ],
+    "prerequisites": ["some-other-badge"],
+    "issuer": {
+      "shortname": "some-org",
+      "name": "Some Organization",
+      "url": "http://some.org"
+    },
+    "program": {
+      "shortname": "some-org-p1",
+      "name": "My Program",
+      "url": "http://some.org/p1"
+    },
+    "tags": ["13-18", "S", "T", "online"],
+    "rubric": { ... }
+  }
 }
 ```
 
