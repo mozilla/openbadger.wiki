@@ -380,11 +380,14 @@ If specified, results should only include entries where the entry value matches 
 ### Example
 ```javascript
 {
-  "prog-a": {
-    "image": "http://some.org/program/image",
-    "name": "My Program",
-  },
-  ...
+  "status": "ok",
+  "programs": {
+    "prog-a": {
+      "image": "http://some.org/program/image",
+      "name": "My Program",
+    },
+    ...
+  }
 }
 ```
 
@@ -395,21 +398,23 @@ Get information about a single program.
 ```javascript
 {
   "status": "ok",
-  "issuer": {
-    "name": "Some Org",
-    "url": "http://some.org"
-  },
-  "image": "http://some.org/program/image",
-  "name": "My Program",
-  "description": "In my program you do stuff.",
-  "date": 1344816000,
-  "url": "http://some.org/program.html"
-  "earnable badges": {
-    "foo-badge": { 
-      "name": "Foo Badge", 
-      "image": "http://some.org/program/foo-badge.png"
+  "program": {
+    "issuer": {
+      "name": "Some Org",
+      "url": "http://some.org"
     },
-    ...
+    "image": "http://some.org/program/image",
+    "name": "My Program",
+    "description": "In my program you do stuff.",
+    "date": 1344816000,
+    "url": "http://some.org/program.html"
+    "earnable badges": {
+      "foo-badge": { 
+        "name": "Foo Badge", 
+        "image": "http://some.org/program/foo-badge.png"
+      },
+      ...
+    }
   }
 }
 ```
