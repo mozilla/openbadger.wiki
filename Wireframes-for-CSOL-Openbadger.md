@@ -18,5 +18,4 @@ When you click the eyeball icon for a particular account:
 
 ![accountdetail_2](https://f.cloud.github.com/assets/535012/515986/b8eeb3c0-be91-11e2-82f7-7d4512f26426.png)
 
-![accountdetail](https://f.cloud.github.com/assets/535012/515988/c8a05dc8-be91-11e2-8f24-8e8815c9ab99.png)
-
+![accountdetail](https://f.cloud.github.com/assets/535012/515996/2b5b41f8-be92-11e2-94b0-1c1caa1dc0c8.png)
