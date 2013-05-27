@@ -40,7 +40,7 @@ Any request that is rejected due to insufficient authorization returns a `403 Fo
   "reason": "the user foo@bar.org cannot credit a behavior to baz@bar.org."
 }
 ```
-  
+
 # Data Types
 
 ## Timestamps
@@ -234,7 +234,7 @@ If no badges are awarded, this endpoint returns `200 OK`:
 Or, if badges are awarded, this endpoint returns `201 Created`:
 
 ```json
-{ 
+{
   "status": "awarded",
   "badges": {
     "first-login": {
@@ -294,7 +294,7 @@ Get a list of claim codes for a specific badge class.
 Create new claimcodes for a badge.
 
 ### Request Parameters
-* **claimcodes**: Array of claimcodes to add for a badge. Note that claimcodes must be universally unique across all badge classes, are not case sensitive, and any spaces in the name will be replaced with hypens. 
+* **claimcodes**: Array of claimcodes to add for a badge. Note that claimcodes must be universally unique across all badge classes, are not case sensitive, and any spaces in the name will be replaced with hypens.
 * **strict** (optional): Boolean, don't allow for partial acceptance (if any claimcode is rejected, reject the whole batch).
 
 ### Response Codes
@@ -324,6 +324,20 @@ Create a random set of claimcodes for a badge. Claims will be in the form of `"<
 * **claimUrl**: URL where a user can go to use the claim codes.
 * **accepted**: Array of accepted codes.
 * **rejected**: Will be an empty array.
+
+## POST `/v2/claim`
+Claim a badge via claim code.
+
+### Request Parameters
+* **email**: The email address of the user to award the badge to.
+* **code**: The claimcode of the badge to be awarded.
+
+### Response Codes
+* `200`: Claim code created, returns the assertion.
+* `409`: Claim code has already been used.
+* `404`: Unknown claim code.
+* `400 Bad Request`: Missing or invalid parameters.
+* `409`: User already has the badge.
 
 
 ## GET `/v2/user/recommendations`
@@ -409,8 +423,8 @@ Get information about a single program.
     "date": 1344816000,
     "url": "http://some.org/program.html"
     "earnable badges": {
-      "foo-badge": { 
-        "name": "Foo Badge", 
+      "foo-badge": {
+        "name": "Foo Badge",
         "image": "http://some.org/program/foo-badge.png"
       },
       ...
