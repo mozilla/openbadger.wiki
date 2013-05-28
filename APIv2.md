@@ -58,16 +58,7 @@ This endpoint returns `200 OK`:
       "criteria": "Can log into a site that uses Persona for authentication.",
       "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
       "prerequisites": ["some-other-badge"],
-      "issuer": {
-        "shortname": "some-org",
-        "name": "Some Organization",
-        "url": "http://some.org"
-      },
-      "program": {
-        "shortname": "some-org-p1",
-        "name": "My Program",
-        "url": "http://some.org/p1"
-      },
+      "program": "some-org-p1",
       "tags": ["13-18", "S", "T", "online"],
       "rubric": {
         "items": [
@@ -87,8 +78,7 @@ This endpoint returns `200 OK`:
 
 `prerequisites` is a list of badge shortnames that are required to earn the badge.
 
-`issuer` and `program` are the issuer and program the badge belongs to, if any.
-*Not sure if these should just be shortname, fleshed out by subsequent API calls?*
+`program` is the shortname of the program the badge belongs to, if any.
 
 `tags` is a list of the badge's tags.
 
@@ -114,16 +104,7 @@ This endpoint returns `200 OK`:
     "criteria": "Can log into a site that uses Persona for authentication.",
     "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
     "prerequisites": ["some-other-badge"],
-    "issuer": {
-      "shortname": "some-org",
-      "name": "Some Organization",
-      "url": "http://some.org"
-    },
-    "program": {
-      "shortname": "some-org-p1",
-      "name": "My Program",
-      "url": "http://some.org/p1"
-    },
+    "program": "some-org-p1",
     "tags": ["13-18", "S", "T", "online"],
     "rubric": {
       "items": [
