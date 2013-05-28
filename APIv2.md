@@ -2,21 +2,19 @@
 
 # Introduction
 
-This documentation describes the Open Badger API (OBr), version 2. Version 1 of the API was meant for the Webmaker project. This version of the API adds functionality to support the Chicago Summer of Learning 2013 [CSOL] and the Webmaker Summer Campaign 2013.
-
-Open Badger is based the idea of crediting users for behaviors and offering them badges based on those behaviors. It is inspired by the [Badgeville][] API.
-
-Version 1 of the API introduced limited support for offline badging via 'claim codes', which became a very popular feature. Version 2 extends support for claim codes.
+This documentation describes the Open Badger API (OBr), version 2. Version 1 of the API was meant for the Webmaker project. This version of the API adds functionality to support the Chicago Summer of Learning 2013 [CSOL] and the Webmaker Summer Campaign 2013. However, it removes some of the version 1
+functionality due to time constraints that caused us to abandon some of its
+code. A future version 3 API will unite the APIs of the two previous versions.
 
 # Security Model
 
-The API can be used anonymously, or on behalf of the users of Webmaker Applications. When used on behalf of users, an API request must receive an `auth` parameter containing a [JSON Web Token][JWT], signed by a shared secret that the API host and the client have established beforehand.
+The API can be used anonymously, or on behalf of the users of applications. When used on behalf of users, an API request must receive an `auth` parameter containing a [JSON Web Token][JWT], signed by a shared secret that the API host and the client have established beforehand.
 
 Requests made on behalf of users must have the `prn` claim set to a string representing the relevant user's email address in the JWT.
 
 ## Example
 
-Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar.org with `HYPERLINK` and `HTML_COMMENT` behaviors.
+Here's an example JWT Claims Set, issued by thimble.webmaker.org, that allows the token bearer to perform actions on badges.webmaker.org on behalf of foo@bar.org.
 
 ```json
 {
@@ -30,17 +28,6 @@ Here's an example JWT Claims Set that allows the token bearer to credit  foo@bar
 Note that the above object only represents a JWT Claims Set, and not a
 full JWT; see [Example JWT][] in the JWT specification for a full example.
 
-## Rejection
-
-Any request that is rejected due to insufficient authorization returns a `403 Forbidden` status code with a JSON response like the following:
-
-```json
-{
-  "status": "forbidden",
-  "reason": "the user foo@bar.org cannot credit a behavior to baz@bar.org."
-}
-```
-
 # Data Types
 
 ## Timestamps
@@ -49,23 +36,14 @@ Unless otherwise noted, all timestamps are JSON numeric values representing the 
 
 ## Shortnames
 
-Each badge and behavior type has a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of ASCII alphanumeric characters, underscores, and hyphens. They must also begin with a letter (not an underscore or digit).
-
-# Summary
-
-The following endpoints are available to applications:
-
-* GET `/v2/badges`
-* GET `/v2/user`
-* POST `/v2/user/mark-all-badges-as-read`
-* POST `/v2/user/behavior/<shortname>/credit`
+Many object types have a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of ASCII alphanumeric characters, underscores, and hyphens. They must also begin with a letter (not an underscore or digit). Semantically, it is similar to the concept of a slug, and the two terms can generally be used interchangeably.
 
 # Endpoints
 
 ## GET `/v2/badges`
 Get information about all existing badge classes.
 
-This is needed by Webmaker Applications to show information about available badges to users. It requires no authorization.
+This is needed by applications to show information about available badges to users. It requires no authorization.
 
 ### Example
 This endpoint returns `200 OK`:
@@ -79,9 +57,6 @@ This endpoint returns `200 OK`:
       "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
       "criteria": "Can log into a site that uses Persona for authentication.",
       "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
-      "behaviors": [
-        { "name": "logged-in", "score": 1 }
-      ],
       "prerequisites": ["some-other-badge"],
       "issuer": {
         "shortname": "some-org",
@@ -94,7 +69,14 @@ This endpoint returns `200 OK`:
         "url": "http://some.org/p1"
       },
       "tags": ["13-18", "S", "T", "online"],
-      "rubric": { ... }
+      "rubric": {
+        items: [
+          {
+            text: "learner can funnel like 80 beers",
+            required: true
+          }
+        ]
+      }
     },
     ...
   }
@@ -103,11 +85,6 @@ This endpoint returns `200 OK`:
 
 `description` and `criteria` can contain HTML.
 
-`behavior` is an array of objects, each object containing the shortname
-of the behavior and the `score` for the behavior, which is the amount of
-times the behavior must be credited before the badge is awarded. If the
-array is empty, the badge is awarded based entirely on prerequisites.
-
 `prerequisites` is a list of badge shortnames that are required to earn the badge.
 
 `issuer` and `program` are the issuer and program the badge belongs to, if any.
@@ -115,9 +92,12 @@ array is empty, the badge is awarded based entirely on prerequisites.
 
 `tags` is a list of the badge's tags.
 
-`rubric` is the badge's evaluation rubric, if one has been defined.
-*It's not 100% clear to me that this belongs here if OpenBadger doesn't know about assessment.
-It's the rubric in whatever format Aestimia needs.*
+`rubric` is the badge's evaluation rubric, if one has been defined. It is
+comprised of `items`, which is an array of rubric items that each
+contain the following keys:
+
+* `text` is the plain text of the rubric.
+* `required` is a boolean indicating whether the rubric *must* be satisfied for the learner to earn the badge.
 
 ## GET `/v2/badge/<shortname>`
 Get information about a single badge.
@@ -133,9 +113,6 @@ This endpoint returns `200 OK`:
     "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
     "criteria": "Can log into a site that uses Persona for authentication.",
     "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
-    "behaviors": [
-      { "name": "logged-in", "score": 1 }
-    ],
     "prerequisites": ["some-other-badge"],
     "issuer": {
       "shortname": "some-org",
@@ -148,17 +125,24 @@ This endpoint returns `200 OK`:
       "url": "http://some.org/p1"
     },
     "tags": ["13-18", "S", "T", "online"],
-    "rubric": { ... }
+    "rubric": {
+      items: [
+        {
+          text: "learner can funnel like 80 beers",
+          required: true
+        }
+      ]
+    }
   }
 }
 ```
 
 Same data as above, for a single badge.
 
-## GET `/v1/user`
-Get information on a user's behavior and badge information.
+## GET `/v2/user`
+Get information on a user's badge information.
 
-This is needed by Webmaker Applications to display information about earned badges to users. Requires user authorization; users other than `email` cannot access this endpoint.
+This is needed by applications to display information about earned badges to users. Requires user authorization; users other than `email` cannot access this endpoint.
 
 ### Parameters
 * **auth**: The JWT corresponding to the user making the request.
@@ -170,9 +154,6 @@ This endpoint returns `200 OK`:
 ```json
 {
   "status": "ok",
-  "behaviors": {
-    "logged-in": 5
-  },
   "badges": {
     "first-login": {
       "issuedOn": 1344816000,
@@ -186,7 +167,7 @@ This endpoint returns `200 OK`:
 ## POST `/v2/user/mark-all-badges-as-read`
 Mark all badges as read.
 
-This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint.
+This is needed by applications. Requires user authorization; users other than `email` cannot access this endpoint.
 
 ### Parameters
 * **auth**: The JWT corresponding to the user making the request.
@@ -200,55 +181,7 @@ This endpoint returns `200 OK`:
 {"status": "ok"}
 ```
 
-
-## POST `/v2/user/behavior/<shortname>/credit`
-Credit a user with a behavior.
-
-This is needed by Webmaker Applications. Requires user authorization; users other than `email` cannot access this endpoint. Additionally, the claim `clopenbadger:creditBehaviors` must contain `<shortname>`.
-
-### Parameters
-* **auth**: The JWT corresponding to the user making the request.
-* **email**: The email of the relevant user.
-
-### Examples
-If no badges are awarded, this endpoint returns `200 OK`:
-
-```json
-{
-  "status": "ok",
-  "progress": {
-    "fancy-badge": {
-      "name": "Fancy Badge",
-      "description": "A real fancy badge",
-      "image": "http://badges.webmaker.org/badge/image/fancy-badge.png",
-      "remaining": {
-        "link": 10,
-        "comment": 14,
-        "image": 4
-      }
-    },
-    ...
-}
-```
-
-Or, if badges are awarded, this endpoint returns `201 Created`:
-
-```json
-{
-  "status": "awarded",
-  "badges": {
-    "first-login": {
-      "issuedOn": 1344816000,
-      "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
-      "isRead": false
-    },
-    ...
-  },
-  "progress": { ... }
-}
-```
-
-## POST `/v2/user/badge/<shortname>/award`
+## POST `/v2/user/badge/<shortname>`
 Award a badge directly to a user.
 
 ### Request Parameters
@@ -325,6 +258,18 @@ Create a random set of claimcodes for a badge. Claims will be in the form of `"<
 * **accepted**: Array of accepted codes.
 * **rejected**: Will be an empty array.
 
+## GET `/v2/unclaimed`
+Get information about an unclaimed badge.
+
+### Request Parameters
+* **code**: The claimcode of the badge.
+
+### Response Codes
+* `200`: Returns an object with `status` set to `ok` and `badge` set to an object containing information about the badge for the claim code. See the documentation of `/v2/badge/<shortname>` for an example of this object.
+* `409`: Claim code has already been used.
+* `404`: Unknown claim code.
+* `400 Bad Request`: Missing or invalid parameters.
+
 ## POST `/v2/claim`
 Claim a badge via claim code.
 
@@ -333,7 +278,7 @@ Claim a badge via claim code.
 * **code**: The claimcode of the badge to be awarded.
 
 ### Response Codes
-* `200`: Claim code created, returns the assertion.
+* `200`: Badge awarded. Returns an object with `status` set to `ok` and `url` set to the URL of the new badge's assertion.
 * `409`: Claim code has already been used.
 * `404`: Unknown claim code.
 * `400 Bad Request`: Missing or invalid parameters.
@@ -433,9 +378,6 @@ Get information about a single program.
 }
 ```
 
-  [Badgeville]: http://www.badgeville.com/
-  [Thimble]: https://github.com/mozilla/webpagemaker
-  [Popcorn Maker]: https://github.com/mozilla/butter
   [JWT]: http://tools.ietf.org/html/draft-ietf-oauth-json-web-token-03
   [RFC 3339]: http://tools.ietf.org/html/rfc3339
   [Example JWT]: http://tools.ietf.org/id/draft-ietf-oauth-json-web-token-03.html#rfc.section.3.1
