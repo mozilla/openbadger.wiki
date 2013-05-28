@@ -70,10 +70,10 @@ This endpoint returns `200 OK`:
       },
       "tags": ["13-18", "S", "T", "online"],
       "rubric": {
-        items: [
+        "items": [
           {
-            text: "learner can funnel like 80 beers",
-            required: true
+            "text": "learner can funnel like 80 beers",
+            "required": true
           }
         ]
       }
@@ -126,10 +126,10 @@ This endpoint returns `200 OK`:
     },
     "tags": ["13-18", "S", "T", "online"],
     "rubric": {
-      items: [
+      "items": [
         {
-          text: "learner can funnel like 80 beers",
-          required: true
+          "text": "learner can funnel like 80 beers",
+          "required": true
         }
       ]
     }
