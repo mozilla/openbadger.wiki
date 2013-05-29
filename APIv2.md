@@ -348,7 +348,7 @@ Get information about a single program.
     "description": "In my program you do stuff.",
     "date": 1344816000,
     "url": "http://some.org/program.html"
-    "earnable badges": {
+    "earnableBadges": {
       "foo-badge": {
         "name": "Foo Badge",
         "image": "http://some.org/program/foo-badge.png"
