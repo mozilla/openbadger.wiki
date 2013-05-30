@@ -38,6 +38,61 @@ Unless otherwise noted, all timestamps are JSON numeric values representing the 
 
 Many object types have a unique, administrator-defined *shortname* that is used to identify it. A shortname consists only of ASCII alphanumeric characters, underscores, and hyphens. They must also begin with a letter (not an underscore or digit). Semantically, it is similar to the concept of a slug, and the two terms can generally be used interchangeably.
 
+## Badge Types
+
+Many of the endpoints return information about badge types. Here's an example of a badge type JSON structure:
+
+```json
+{
+  "name": "First Login",
+  "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
+  "criteria": "Can log into a site that uses Persona for authentication.",
+  "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
+  "prerequisites": ["some-other-badge"],
+  "program": "some-org-p1",
+  "tags": ["13-18", "S", "T", "online"],
+  "rubric": {
+    "items": [
+      {
+        "text": "learner can funnel like 80 beers",
+        "required": true
+      }
+    ]
+  }
+}
+```
+
+`description` and `criteria` can contain HTML.
+
+`prerequisites` is a list of badge shortnames that are required to earn the badge.
+
+`program` is the shortname of the program the badge belongs to, if any.
+
+`tags` is a list of the badge's tags.
+
+`rubric` is the badge's evaluation rubric, if one has been defined. It is
+comprised of `items`, which is an array of rubric items that each
+contain the following keys:
+
+* `text` is the plain text of the rubric.
+* `required` is a boolean indicating whether the rubric *must* be satisfied for the learner to earn the badge.
+
+### STEAM Badge Properties
+
+Badges that are part of a STEAM (Science, Technology, Engineering, Arts, and Math) categorization may have additional properties.
+
+If the badge is a STEAM badge, it will have the following properties:
+
+* `categoryAward` is the name of a STEAM category for which the badge is an award. If the badge is not a STEAM badge, then this field will be empty or undefined.
+
+* `categoryRequirement` is the number of points needed to earn the badge, if it's a STEAM badge. If it's not a STEAM badge, then it's 0 or undefined.
+
+If the badge is not a STEAM badge, but can be used to earn them, it will have the following properties:
+
+* `categories` is an array of the STEAM categories for which this badge can be used towards earning a STEAM badge for. This is only valid for non-STEAM badges; otherwise it's empty or undefined.
+
+* `categoryWeight` is the number of points that the badge contributes to earning a STEAM badge of its category/categories. This is only valid for non-STEAM badges; otherwise it's 0 or undefined.
+
 # Endpoints
 
 ## GET `/v2/badges`
@@ -74,20 +129,7 @@ This endpoint returns `200 OK`:
 }
 ```
 
-`description` and `criteria` can contain HTML.
-
-`prerequisites` is a list of badge shortnames that are required to earn the badge.
-
-`program` is the shortname of the program the badge belongs to, if any.
-
-`tags` is a list of the badge's tags.
-
-`rubric` is the badge's evaluation rubric, if one has been defined. It is
-comprised of `items`, which is an array of rubric items that each
-contain the following keys:
-
-* `text` is the plain text of the rubric.
-* `required` is a boolean indicating whether the rubric *must* be satisfied for the learner to earn the badge.
+The badge type object is documented above.
 
 ## GET `/v2/badge/<shortname>`
 Get information about a single badge.
