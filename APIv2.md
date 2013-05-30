@@ -213,6 +213,48 @@ This endpoint returns `200 OK`:
 {"status": "ok"}
 ```
 
+## GET `/v2/user/badge/<shortname>`
+Get detailed information about a user's badge.
+
+This endpoint should probably return the superset of badge attributes 
+from `/v2/badge/<shortname>` and any single badge in `/v2/user`. 
+
+### Parameters
+* **auth**: The JWT corresponding to the user making the request.
+* **email**: The email of the relevant user.
+
+### Example
+This endpoint returns `200 OK`:
+
+```json
+{
+  "status": "ok",
+  "badge": {
+    "name": "First Login",
+    "description": "Like a champion, you logged in, vanquishing all privacy policies and terms of service in your path.",
+    "criteria": "Can log into a site that uses Persona for authentication.",
+    "image": "https://wiki.mozilla.org/images/b/bb/Merit-badge.png",
+    "prerequisites": ["some-other-badge"],
+    "program": "some-org-p1",
+    "tags": ["13-18", "S", "T", "online"],
+    "rubric": {
+      "items": [
+        {
+          "text": "learner can funnel like 80 beers",
+          "required": true
+        }
+      ]
+    },
+    "issuedOn": 1344816000,
+    "assertionUrl": "https://clopenbadger.webmaker.org/afjeo23",
+    "isRead": false
+  }
+}
+```
+
+An alternative results format would be `{ "status": "ok", "badge": ..., "instance": ... }` where
+`badge` has the info as `/v2/badge/<shortname>` and `instance` has the same info as `/v2/user`.
+
 ## POST `/v2/user/badge/<shortname>`
 Award a badge directly to a user.
 
