@@ -51,6 +51,9 @@ Many of the endpoints return information about badge types. Here's an example of
   "prerequisites": ["some-other-badge"],
   "program": "some-org-p1",
   "tags": ["13-18", "S", "T", "online"],
+  "ageRange": ["0-13", "13-18"],
+  "type": "skill",
+  "activityType": "online",
   "rubric": {
     "items": [
       {
@@ -70,6 +73,12 @@ Many of the endpoints return information about badge types. Here's an example of
 
 `tags` is a list of the badge's tags.
 
+`ageRange` is a list containing any of `0-13`, `13-18`, and `19-24`.
+
+`type` is one of `skill`, `achievement`, or `participation`.
+
+`activityType` is one of `online` or `offline`.
+
 `rubric` is the badge's evaluation rubric, if one has been defined. It is
 comprised of `items`, which is an array of rubric items that each
 contain the following keys:
@@ -83,13 +92,13 @@ Badges that are part of a STEAM (Science, Technology, Engineering, Arts, and Mat
 
 If the badge is a STEAM badge, it will have the following properties:
 
-* `categoryAward` is the name of a STEAM category for which the badge is an award. If the badge is not a STEAM badge, then this field will be empty or undefined.
+* `categoryAward` is the name of a lower-cased STEAM category for which the badge is an award. If the badge is not a STEAM badge, then this field will be empty or undefined.
 
 * `categoryRequirement` is the number of points needed to earn the badge, if it's a STEAM badge. If it's not a STEAM badge, then it's 0 or undefined.
 
 If the badge is not a STEAM badge, but can be used to earn them, it will have the following properties:
 
-* `categories` is an array of the STEAM categories for which this badge can be used towards earning a STEAM badge for. This is only valid for non-STEAM badges; otherwise it's empty or undefined.
+* `categories` is an array of the lower-cased STEAM categories for which this badge can be used towards earning a STEAM badge for. This is only valid for non-STEAM badges; otherwise it's empty or undefined.
 
 * `categoryWeight` is the number of points that the badge contributes to earning a STEAM badge of its category/categories. This is only valid for non-STEAM badges; otherwise it's 0 or undefined.
 
