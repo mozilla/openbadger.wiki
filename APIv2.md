@@ -253,7 +253,7 @@ This endpoint returns `200 OK`:
 ```
 
 An alternative results format would be `{ "status": "ok", "badge": ..., "instance": ... }` where
-`badge` has the info as `/v2/badge/<shortname>` and `instance` has the same info as `/v2/user`.
+`badge` has the same info as `/v2/badge/<shortname>` and `instance` has the same info as `/v2/user`.
 
 ## POST `/v2/user/badge/<shortname>`
 Award a badge directly to a user.
