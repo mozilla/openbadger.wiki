@@ -4,6 +4,8 @@ Currently v3 is only a distant dream, so here is a wishlist for it.
 
 ## Design
 
+* Open Badger could know more about assessment. Assuming [#222](https://github.com/mozilla/openbadger/pull/222) goes through, the groundwork will be laid for associating evidence with a badge. It could be cool to make assessment a "plugin" sort of thing so it could go though Aestimia, or some other assessment workflow, and then build a nice evidence page to include in the assertion.
+
 ## Implementation
 
 * Having used both mocha and node-tap, I vastly prefer the former. Unless we have a really compelling reason to use node-tap, I'd like to use mocha if possible. -AV
