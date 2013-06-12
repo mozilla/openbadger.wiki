@@ -1,0 +1,10 @@
+[API v1](API) was for Thimble, [API v2](APIv2) was for Chicago Summer of Learning, and v3 will be the thing that combines the best of both and learns from their mistakes without falling prey to [second system syndrome](http://en.wikipedia.org/wiki/Second-system_effect).
+
+Currently v3 is only a distant dream, so here is a wishlist for it.
+
+## Design
+
+## Implementation
+
+* Having used both mocha and node-tap, I vastly prefer the former. Unless we have a really compelling reason to use node-tap, I'd like to use mocha if possible. -AV
+* v3 should do test coverage reporting, but it involves structuring the project in a particular way, so it's a lot easier to do at the beginning of a project. See express and aestimia's repositories for examples of how this is done.
