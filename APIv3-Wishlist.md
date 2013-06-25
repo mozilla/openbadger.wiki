@@ -11,3 +11,4 @@ Currently v3 is only a distant dream, so here is a wishlist for it.
 * Having used both mocha and node-tap, I vastly prefer the former. Unless we have a really compelling reason to use node-tap, I'd like to use mocha if possible. -AV
 * v3 should do test coverage reporting, but it involves structuring the project in a particular way, so it's a lot easier to do at the beginning of a project. See express and aestimia's repositories for examples of how this is done. -AV
 * I'm not a huge fan of `routes/render.js` in v2--it mostly seems to make the app logic harder to follow, without much benefit (though perhaps I am just not seeing the benefit). -AV
+* Consider using [Object Factories](http://www.dan-manges.com/blog/38) instead of fixtures for testing, and make sure database state is reset between each test (not each suite).
